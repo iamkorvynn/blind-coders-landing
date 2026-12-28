@@ -123,6 +123,96 @@
   }
   #core { height: auto; min-height: calc(2 * 100svh); }
   #core > .wrap { display: flex; flex-direction: column; height: auto; gap: 56px; }
+
+  /* alignment pass 2026-12-28: content-sized sections, one grid, no half-empty panels */
+  main > section.section, main > section.hero, footer.closing { height: auto !important; min-height: 0 !important; padding-block: clamp(56px, 8vw, 96px); }
+  main > section.hero { padding-top: clamp(112px, 12vw, 152px); }
+  main > section.section > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section.section.g2 > .wrap { display: flex !important; flex-direction: column; gap: 64px; }
+  #core { min-height: 0 !important; padding-bottom: clamp(56px, 8vw, 96px); }
+  #core > .wrap { gap: 40px; }
+  #faq { padding-bottom: clamp(56px, 8vw, 96px); }
+  .section-head { margin-bottom: 40px !important; }
+
+  /* hero on a grid: words + button left, session cards right, shared edges */
+  .hero--triptych .hero__grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); grid-template-rows: auto auto; column-gap: clamp(32px,5vw,72px); row-gap: 0; align-items: start; }
+  .hero--triptych .hero__grid > :first-child { grid-column: 1; grid-row: 1; align-self: start; }
+  .hero--triptych .hero__cta { grid-column: 1; grid-row: 2; justify-content: flex-start; margin-top: 32px; }
+  .hero--triptych .ly-collage { grid-column: 2; grid-row: 1 / span 2; height: auto; min-height: 0 !important; margin: 0; }
+  .ly-collage__set { position: relative; inset: auto; display: none; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ly-collage__set.is-on { display: grid; }
+  .ly-collage:not(:has(> .ly-collage__set.is-on)) > .ly-collage__set:first-child { display: grid; }
+  .ly-collage .ly-piece { position: static; width: auto !important; left: auto !important; top: auto !important; }
+  .ly-collage__set .bc-piece:nth-child(1) { grid-column: 1 / -1; }
+  .ly-collage > button.loop-pause { position: absolute; right: 0; bottom: -52px; top: auto; }
+  @media (max-width: 1023px) {
+    .hero--triptych .hero__grid { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto; row-gap: 32px; }
+    .hero--triptych .ly-collage { grid-column: 1; grid-row: 2; }
+    .hero--triptych .hero__cta { grid-column: 1; grid-row: 3; margin-top: 0; }
+  }
+  @media (max-width: 639px) {
+    .ly-collage__set { grid-template-columns: minmax(0,1fr); }
+    .ly-collage__set .bc-piece:nth-child(3) { display: block; width: auto !important; }
+    .hero--triptych .hero__cta .btn { width: 100%; }
+  }
+
+  /* editor: equal panes, no fade crop, hint pinned to foot */
+  .app > .app__pane::after { display: none; }
+  .app > .app__pane > .ui-panel { height: 100%; }
+  .app__pane--open .ui-code { display: flex; flex-direction: column; }
+  .app__pane--open .ui-code__pre { flex: 1 1 auto; }
+  .app .ui-win__rows .ui-win__row:nth-child(n+9) { display: none; }
+  @media (max-width: 1023px) { .app > .app__pane--list { max-height: none; } }
+
+  /* feature panels shrink to fragment, fragment fills panel width, no edge crop/fade */
+  #commands .panel { --p-h: 0px; min-height: 0; flex: none; border-radius: 12px; }
+  #commands .stage { position: relative; inset: auto; padding: 24px; -webkit-mask: none !important; mask: none !important; }
+  #commands .stage > .fit, #commands .stage > .wide { position: relative; left: auto !important; top: auto !important; width: 100% !important; max-width: 100%; margin-inline: auto; }
+  #commands .card { align-self: start; }
+  #commands .ui-files__grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  @media (max-width: 639px) { #commands .stage { padding: 16px; } #commands .ui-files__grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+  /* marquee: fade at edges is fine, pause clear below-right of the row */
+  #core .mo-mq { padding-bottom: 56px; }
+  #core .mo-mq .mo-mq__pause { top: auto; bottom: 0; right: 0; transform: none; }
+  #core .mo-mq .mo-mq__rail { padding-right: 0; }
+
+  /* alignment pass 2 */
+  main > section.section, footer.closing { padding-block: clamp(48px, 6vw, 72px); }
+  .app.ui { flex: none; }
+  .ly-collage > button.loop-pause.loop-pause { right: 0; bottom: -52px; }
+  #commands .stage > .fit, #commands .stage > .wide { max-width: none; }
+  #commands .ui-voice { max-width: 320px; margin-inline: auto; }
+  #commands .ui-term, #commands .ui-diff, #commands .ui-files { width: 100%; }
+  #commands .card .loop-pause, #editor .loop-pause { position: absolute; right: 0; top: -8px; }
+  #commands .card, #editor .wrap { position: relative; }
+
+  /* alignment pass 3 */
+  main > section.section > .wrap > .fill { flex: none; }
+  #commands .stage > .fit > :is([data-ui], .ui) { max-width: none; }
+  #commands .stage:has(.ui-voice) { display: grid; place-items: center; }
+  #commands .stage:has(.ui-voice) > .fit { width: min(100%, 320px) !important; }
+
+  /* alignment pass 4 */
+  #commands .stage > .fit, #commands .stage > .wide { left: 0 !important; top: 0 !important; right: auto !important; }
+  #editor .loop-pause { top: auto; bottom: -52px; }
+  #editor { padding-bottom: 96px; }
+
+  /* alignment pass 5 */
+  #core .core-rows { width: 100%; align-self: stretch; }
+  @media (max-width: 639px) { #commands .ui-term__ln { font-size: 11px; } #commands .ui-term__t { display: none; } }
+
+  /* alignment pass 6 */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .ly-collage__set .bc-piece { width: auto !important; }
+    .hero--triptych .ly-collage { margin-bottom: 24px; }
+  }
+
+  @media (max-width: 1023px) { .hero--triptych .ly-collage { grid-column: 1 / -1 !important; width: 100%; } }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .ly-collage__set .bc-piece:nth-child(1), .ly-collage__set .bc-piece:nth-child(2), .ly-collage__set .bc-piece:nth-child(3) { width: auto !important; left: auto !important; top: auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -270,7 +360,13 @@ No API key for basic use</code>
 <span class="ui-code__ln" data-n="45">}</span>
 <span class="ui-code__ln" data-n="46"></span>
 <span class="ui-code__ln" data-n="47"><span class="k">export const</span> commands = <span class="n">564</span>;</span>
-<span class="ui-code__ln" data-n="48"><span class="k">export const</span> core = <span class="n">30</span>;</span></code></pre>
+<span class="ui-code__ln" data-n="48"><span class="k">export const</span> core = <span class="n">30</span>;</span>
+<span class="ui-code__ln" data-n="49"></span>
+<span class="ui-code__ln" data-n="50"><span class="k">export function</span> <span class="f">speak</span>(text) {</span>
+<span class="ui-code__ln" data-n="51">  statusBar.<span class="f">show</span>(text);</span>
+<span class="ui-code__ln" data-n="52">  output.<span class="f">appendLine</span>(text);</span>
+<span class="ui-code__ln" data-n="53">  <span class="k">return</span> voice.<span class="f">say</span>(text);</span>
+<span class="ui-code__ln" data-n="54">}</span></code></pre>
   <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Heard: “go to line 42”. Line 42: return listen, mic, ears, speak.</span></div>
 </div>
 </div>
@@ -309,24 +405,24 @@ No API key for basic use</code>
             <div class="panel" data-fx="grain-gradient" data-fx-seed="23"><div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:16px"><div class="ui ui-panel ui-term" data-ui="terminal-run">
   <div class="ui-term__head">
     <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="ui-term__title">harbor/blind-coders</span>
+    <span class="ui-term__title">blind-coders</span>
     <span class="ui-meta">zsh</span>
     <span class="ui-spacer"></span>
     <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>master</span>
   </div>
   <div class="ui-term__screen" data-term-screen>
     <div class="ui-term__track" data-term-track>
-      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">harbor/</span>blind-coders</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>bin/test --all</span></div>
+      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/blind-coders</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>npm run verify</span></div>
       <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 files</span></div>
-      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">auth/session.test.ts</span><span class="ui-term__n">18 tests</span><span class="ui-term__t">412ms</span></div>
-      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">billing/invoice.test.ts</span><span class="ui-term__n">31 tests</span><span class="ui-term__t">868ms</span></div>
-      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">orders/routes.test.ts</span><span class="ui-term__n">46 tests</span><span class="ui-term__t">1.21s</span></div>
-      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">queue/worker.test.ts</span><span class="ui-term__n">33 tests</span><span class="ui-term__t">377ms</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">parser.test.ts</span><span class="ui-term__n">412 tests</span><span class="ui-term__t">1.2s</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">commands.test.ts</span><span class="ui-term__n">564 commands</span><span class="ui-term__t">0.9s</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">audio.test.ts</span><span class="ui-term__n">96 tests</span><span class="ui-term__t">0.6s</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">git.test.ts</span><span class="ui-term__n">88 tests</span><span class="ui-term__t">0.4s</span></div>
       <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
       <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Test files</span><span class="ui-term__val">4 passed</span><span class="ui-term__dim">(4)</span></div>
-      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">128 passed</span><span class="ui-term__dim">(128)</span></div>
-      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 3.84s</span></div>
-      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">harbor/</span>blind-coders</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">2,321 passed</span><span class="ui-term__dim">(2,321)</span></div>
+      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">unit + 291 end-to-end</span></div>
+      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/blind-coders</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
     </div>
   </div>
 </div>
@@ -342,14 +438,14 @@ No API key for basic use</code>
   <div class="ui-diff__head">
     <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
     <span class="ui-diff__tool" aria-hidden="true"><img src="assets/ui/icons/typescript.svg" alt="" width="16" height="16" loading="lazy"></span>
-    <span class="ui-diff__repo">harbor/api</span><i class="ui-diff__slash" aria-hidden="true">/</i>
-    <span class="ui-diff__path"><span class="ui-diff__dir">services/ledger/</span><b>settle.ts</b></span>
+    <span class="ui-diff__repo">blind-coders</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+    <span class="ui-diff__path"><span class="ui-diff__dir">src/</span><b>parser.ts</b></span>
     <span class="ui-spacer"></span>
     <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+3</span><span class="ui-diff__now">+4</span></b><b class="is-del"><span class="ui-diff__was">&minus;2</span><span class="ui-diff__now">&minus;3</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
   </div>
-  <div class="ui-diff__hunk"><span>@@ -38,10 +38,11 @@</span> <em class="ui-diff__sig">function settleJob(job, i = 0) {</em></div>
+  <div class="ui-diff__hunk"><span>@@ -38,10 +38,11 @@</span> <em class="ui-diff__sig">function parseCommand(phrase) {</em></div>
   <div class="ui-diff__lines">
-    <div class="ui-diff__ln"><i>38</i><i>38</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> cfg = <span class="f">loadConfig</span>(<span class="s">"ledger"</span>);</span></div>
+    <div class="ui-diff__ln"><i>38</i><i>38</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> cfg = <span class="f">loadPhrases</span>(<span class="s">"core"</span>);</span></div>
     <div class="ui-diff__ln is-del"><i>39</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">while</span> (i++ &lt; <mark class="ui-diff__w"><span class="n">5</span></mark>) {</span></div>
     <div class="ui-diff__ln is-add"><i></i><i>39</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">while</span> (i++ &lt; <mark class="ui-diff__w">cfg.max</mark>) {</span></div>
     <div class="ui-diff__ln is-target" data-diff-target><i>40</i><i>40</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">const</span> res = <span class="k">await</span> <span class="f">post</span>(job, <mark class="ui-diff__w"><span class="n">8000</span></mark>);</span></div>
@@ -372,10 +468,10 @@ No API key for basic use</code>
     <div class="ui-diff__ln is-add"><i></i><i>42</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">await</span> <span class="f">sleep</span>(<mark class="ui-diff__w"><span class="f">backoff</span>(i, cfg.baseMs)</mark>);</span></div>
     <div class="ui-diff__ln is-add"><i></i><i>43</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>log.<span class="f">warn</span>(<span class="s">"retry"</span>, job.id);</span></div>
     <div class="ui-diff__ln"><i>43</i><i>44</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>}</span></div>
-    <div class="ui-diff__ln"><i>44</i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">throw new</span> <span class="f">SettleError</span>(job.id);</span></div>
+    <div class="ui-diff__ln"><i>44</i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">throw new</span> <span class="f">ParseError</span>(phrase);</span></div>
     <div class="ui-diff__ln"><i>45</i><i>46</i><span class="ui-diff__code" data-i="0">}</span></div>
     <div class="ui-diff__ln"><i>46</i><i>47</i><span class="ui-diff__code" data-i="0"></span></div>
-    <div class="ui-diff__ln"><i>47</i><i>48</i><span class="ui-diff__code" data-i="0"><span class="k">export default</span> settleJob;</span></div>
+    <div class="ui-diff__ln"><i>47</i><i>48</i><span class="ui-diff__code" data-i="0"><span class="k">export default</span> parseCommand;</span></div>
   </div>
 </div>
 </div></div></div>
@@ -387,44 +483,44 @@ No API key for basic use</code>
   <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 files read</span></div>
   <ul class="ui-files__grid">
     <li class="ui-file is-done">
-      <span class="ui-file__icon"><img src="assets/ui/icons/zendesk.svg" alt="" width="16" height="16" loading="lazy"></span>
-      <span class="ui-file__name">Saved replies</span>
-      <span class="ui-file__kind">Zendesk</span>
+      <span class="ui-file__icon"><img src="assets/ui/icons/typescript.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">app.ts</span>
+      <span class="ui-file__kind">TypeScript</span>
       <span class="ui-file__bar"><i></i></span>
       <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </li>
     <li class="ui-file is-done">
-      <span class="ui-file__icon"><img src="assets/ui/icons/notion.svg" alt="" width="16" height="16" loading="lazy"></span>
-      <span class="ui-file__name">Help center</span>
-      <span class="ui-file__kind">Notion</span>
+      <span class="ui-file__icon"><img src="assets/ui/icons/typescript.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">parser.ts</span>
+      <span class="ui-file__kind">TypeScript</span>
       <span class="ui-file__bar"><i></i></span>
       <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </li>
     <li class="ui-file is-done">
-      <span class="ui-file__icon"><img src="assets/ui/icons/google-docs.svg" alt="" width="16" height="16" loading="lazy"></span>
-      <span class="ui-file__name">Shipping FAQ</span>
-      <span class="ui-file__kind">Google Docs</span>
+      <span class="ui-file__icon"><img src="assets/ui/icons/typescript.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">audio.ts</span>
+      <span class="ui-file__kind">TypeScript</span>
       <span class="ui-file__bar"><i></i></span>
       <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </li>
     <li class="ui-file is-done">
-      <span class="ui-file__icon"><img src="assets/ui/icons/confluence.svg" alt="" width="16" height="16" loading="lazy"></span>
-      <span class="ui-file__name">Returns process</span>
-      <span class="ui-file__kind">Confluence</span>
+      <span class="ui-file__icon"><img src="assets/ui/icons/typescript.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">commands.ts</span>
+      <span class="ui-file__kind">TypeScript</span>
       <span class="ui-file__bar"><i></i></span>
       <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </li>
     <li class="ui-file is-done">
       <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span>
-      <span class="ui-file__name">Refund policy.pdf</span>
-      <span class="ui-file__kind">PDF</span>
+      <span class="ui-file__name">README.md</span>
+      <span class="ui-file__kind">Markdown</span>
       <span class="ui-file__bar"><i></i></span>
       <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </li>
     <li class="ui-file is-done">
       <span class="ui-file__icon"><img src="assets/ui/icons/md.svg" alt="" width="16" height="16" loading="lazy"></span>
-      <span class="ui-file__name">Tone of voice.md</span>
-      <span class="ui-file__kind">Markdown</span>
+      <span class="ui-file__name">package.json</span>
+      <span class="ui-file__kind">JSON</span>
       <span class="ui-file__bar"><i></i></span>
       <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </li>
