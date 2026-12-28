@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Coders — Speak code. Hear your editor.</title>
+<meta name="description" content="Blind Coders is a voice-first IDE for blind and low-vision developers, built on VSCodium. Zero setup on Windows, offline speech recognition, 564 voice commands in English, Hindi and Hinglish.">
+<meta property="og:title" content="Blind Coders — Speak code. Hear your editor.">
+<meta property="og:description" content="A voice-first IDE for blind and low-vision developers. Zero setup on Windows. Offline voice. 564 commands.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Blind Coders, home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>Blind&nbsp;Coders</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#status">Status</a></li>
+      <li><a href="https://github.com/SiddhantKoli/blind-coders">GitHub</a></li>
+    </ul>
+  </nav>
+  <a class="button button-small" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download for Windows</a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-heading">
+    <p class="eyebrow">A voice-first IDE for blind &amp; low-vision developers</p>
+    <h1 id="hero-heading">Speak code.<br>Hear your editor.</h1>
+    <p class="lede">Blind Coders flips the editor around. You talk, it listens
+    and talks back: open files, jump to functions, hear errors, run tests,
+    debug and use git, all by voice. Built on VSCodium, so it is a real
+    editor underneath, not a toy.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download v0.2.3 for Windows <span aria-hidden="true">↓</span></a>
+      <a class="button button-ghost" href="https://github.com/SiddhantKoli/blind-coders">Read the source</a>
+    </div>
+    <p class="hero-note">227&nbsp;MB installer. No API key, no settings, no account.
+    Microphone capture and offline speech recognition are bundled.</p>
+
+    <figure class="session" aria-labelledby="session-caption">
+      <figcaption id="session-caption">An example voice session</figcaption>
+      <ol class="session-lines">
+        <li><span class="who who-you">You say</span> <q>Open app.js</q></li>
+        <li><span class="who who-ide">Editor</span> <q>Opened app.js. 214 lines. First function: startServer.</q></li>
+        <li><span class="who who-you">You say</span> <q>Go to line forty two</q></li>
+        <li><span class="who who-ide">Editor</span> <q>Line 42: const total equals price times quantity.</q></li>
+        <li><span class="who who-you">You say</span> <q>Read the errors</q></li>
+        <li><span class="who who-ide">Editor</span> <q>One error. Line 57: total is not defined.</q></li>
+      </ol>
+      <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </figure>
+  </section>
+
+  <section class="facts" aria-label="Key facts">
+    <ul>
+      <li><strong>564</strong><span>voice commands, discoverable by saying “help”</span></li>
+      <li><strong>Offline</strong><span>whisper.cpp speech recognition bundled, no key needed</span></li>
+      <li><strong>3 languages</strong><span>English, Hindi and Hinglish phrases</span></li>
+      <li><strong>Open source</strong><span>MIT, built on VSCodium / VS Code</span></li>
+    </ul>
+  </section>
+
+  <section id="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <ol class="steps">
+      <li>
+        <h3>Install, open, hold Space</h3>
+        <p>The Windows installer bundles the extension, SoX microphone
+        capture, the whisper.cpp tiny model, a light theme, large text and
+        a spoken welcome. Nothing to configure before first use.</p>
+      </li>
+      <li>
+        <h3>Talk to your code</h3>
+        <p>Push-to-talk with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>,
+        or hold Space in the Voice sidebar. Commands are confirmed aloud,
+        and destructive actions ask before they happen.</p>
+      </li>
+      <li>
+        <h3>It complements your screen reader</h3>
+        <p>Everything spoken is also written to the output channel and
+        status bar. Blind Coders works alongside NVDA, JAWS or Narrator.
+        It does not replace them.</p>
+      </li>
+    </ol>
+    <p class="aside">Optional upgrades: add a Gradium key for live
+    speech-to-speech and translation, or a Gemini / Muse key for spoken
+    code explanations. Keys live in SecretStorage and are never logged.
+    Basic voice works offline with no key at all.</p>
+  </section>
+
+  <section id="commands" aria-labelledby="commands-heading">
+    <h2 id="commands-heading">Start with the core 30</h2>
+    <p class="section-lede">You do not need to learn 564 commands. These
+    thirty cover a working day. Everything else is one “help with git”,
+    “help with tests” or “help with debugging” away.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Core 30 voice commands table, scrollable">
+    <table>
+      <caption>Core 30 voice commands in Blind Coders</caption>
+      <thead><tr><th scope="col">Say</th><th scope="col">Does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> / “stop listening”</th><td>Mic on (push-to-talk) / off by voice</td></tr>
+        <tr><th scope="row">“stop speaking”</th><td>Silence the current readback</td></tr>
+        <tr><th scope="row">“open <em>file</em>”</th><td>Opens the best-matching file</td></tr>
+        <tr><th scope="row">“list files” / “recent files”</th><td>Hear the workspace / recent files</td></tr>
+        <tr><th scope="row">“create file <em>name</em>”</th><td>New file, confirmed aloud</td></tr>
+        <tr><th scope="row">“go to line <em>N</em>”</th><td>Cursor moves, the line is read aloud</td></tr>
+        <tr><th scope="row">“go to function <em>name</em>”</th><td>Jump to a symbol by spoken name</td></tr>
+        <tr><th scope="row">“where am I”</th><td>File, line, and enclosing function, spoken</td></tr>
+        <tr><th scope="row">“read the line” / “read the selection”</th><td>Read code aloud</td></tr>
+        <tr><th scope="row">“read characters” / “spell word”</th><td>Character-level reading</td></tr>
+        <tr><th scope="row">“file outline” / “list functions”</th><td>Hear the file structure</td></tr>
+        <tr><th scope="row">“dictate <em>code</em>”</th><td>Speak code into the editor</td></tr>
+        <tr><th scope="row">“delete line” / “duplicate line”</th><td>Edit, with confirmation where destructive</td></tr>
+        <tr><th scope="row">“undo” / “redo”</th><td>Undo / redo, announced</td></tr>
+        <tr><th scope="row">“find <em>text</em>” / “next match”</th><td>Search in file by voice</td></tr>
+        <tr><th scope="row">“search workspace for <em>text</em>”</th><td>Search the whole project</td></tr>
+        <tr><th scope="row">“read the errors”</th><td>Diagnostics spoken</td></tr>
+        <tr><th scope="row">“next error” / “previous error”</th><td>Walk the problems</td></tr>
+        <tr><th scope="row">“explain this error”</th><td>Plain-language error explanation</td></tr>
+        <tr><th scope="row">“run” / “build”</th><td>Run the project / build task</td></tr>
+        <tr><th scope="row">“run tests” / “read test results”</th><td>Tests by voice</td></tr>
+        <tr><th scope="row">“read terminal”</th><td>Hear terminal output</td></tr>
+        <tr><th scope="row">“run terminal command <em>cmd</em>”</th><td>Terminal by voice, confirmed first</td></tr>
+        <tr><th scope="row">“git status” / “commit changes” / “git push”</th><td>Git by voice, confirmed first</td></tr>
+        <tr><th scope="row">“set breakpoint” / “start debugging”</th><td>Debug by voice</td></tr>
+        <tr><th scope="row">“step over” / “read variables”</th><td>Walk the debugger aloud</td></tr>
+        <tr><th scope="row">“explain this function”</th><td>AI explanation (optional key)</td></tr>
+        <tr><th scope="row">“welcome” / “start tutorial”</th><td>Guided first run</td></tr>
+        <tr><th scope="row">“help” / “list commands”</th><td>Discover everything else</td></tr>
+        <tr><th scope="row">“session recap”</th><td>What you did this session, spoken</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="status" aria-labelledby="status-heading" class="status">
+    <h2 id="status-heading">Honest status: testers wanted</h2>
+    <p>Blind Coders v0.2.3 ships a Windows installer and passes 2,321 unit
+    tests plus 291 simulated end-to-end checks in CI. What it has not had
+    yet is enough time with real microphones and real blind developers.
+    Automated tests simulate voice. They cannot prove recognition accuracy
+    on your voice, in your room, with your screen reader.</p>
+    <p>So this is an invitation, not a victory lap. If you are a blind or
+    low-vision developer, install it, try the core 30, and tell us exactly
+    where it breaks: what you said, what it heard, what it did. That
+    feedback is the roadmap.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="https://github.com/SiddhantKoli/blind-coders/issues/new">Report what broke</a>
+      <a class="button button-ghost" href="https://github.com/SiddhantKoli/blind-coders/blob/master/docs/LIVE-TESTING.md">Live-testing checklist</a>
+    </div>
+    <p class="aside">Platforms, plainly: Windows is the zero-setup platform
+    today. On Linux and macOS the extension runs in VSCodium / VS Code, but
+    speech needs system tools (<code>espeak-ng</code> on Linux,
+    <code>say</code> on macOS) and there is no bundled installer yet.</p>
+  </section>
+
+  <section class="download" aria-labelledby="download-heading">
+    <h2 id="download-heading">Your editor should talk back.</h2>
+    <a class="button button-primary button-large" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download Blind Coders v0.2.3 <span aria-hidden="true">↓</span></a>
+    <p>Free and open source (MIT). Windows x64, 227&nbsp;MB.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Blind Coders is built by <a href="https://github.com/SiddhantKoli">Siddhant Koli</a>
+  with <a href="https://github.com/iamkorvynn">Numaan Bin Husain</a>, on
+  <a href="https://github.com/VSCodium/vscodium">VSCodium</a> (MIT) and
+  VS Code (Microsoft, MIT). Voice upgrades via
+  <a href="https://gradium.ai">Gradium</a>.</p>
+  <p><a href="https://github.com/SiddhantKoli/blind-coders">Source code</a> ·
+  <a href="https://github.com/SiddhantKoli/blind-coders/releases">Releases</a> ·
+  <a href="https://github.com/SiddhantKoli/blind-coders/issues">Issues</a></p>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
