@@ -1,0 +1,1281 @@
+{
+ "start": "2026-12-28T16:29:02.072Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-28T16:50:18.054Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 43,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-28T16:52:49.725Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 25,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-28T16:55:33.399Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 24,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "voice-first IDE for blind developers",
+  "primary": "Download for Windows",
+  "rounds": 3,
+  "start": "2026-12-28T16:29:02.072Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "09a6537dfe98b877:ea645041",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "09a6537dfe98b877",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the stylesheet https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap did not load (ERR_TUNNEL_CONNECTION_FAILED): everything here was measured without it",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "assets"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__name \"“search workspace for login”\"",
+    "msg": "lies over the text \"“create file notes”\" (li:nth-of-type(5) > span.rows__name) (and 10 more like it: \"“read the errors”\", \"“next error”\", \"“explain this error”\", \"“run” / “build”\", ...)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__name \"“search workspace for login”\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__value \"Search the whole project\"",
+    "msg": "lies over the text \"New file, confirmed aloud\" (li:nth-of-type(5) > span.rows__value) (and 10 more like it: \"Diagnostics spoken\", \"Walk the problems\", \"Plain-language explanati\", \"Run the project\", ...)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__value \"Search the whole project\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-avatar \"JSON\"",
+    "msg": "runs past the edge of its box div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-avatar",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-avatar \"JSON\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.grid > div.span-4.stack-4 > a.nav__logo > span.mark.mark--initial \"B\"",
+    "msg": "runs past the edge of its box div.grid > div.span-4.stack-4 > a.nav__logo > span.mark.mark--initial",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.grid > div.span-4.stack-4 > a.nav__logo > span.mark.mark--initial \"B\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#how \"Install Blind Coders, then speak\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#how \"Install Blind Coders, then speak\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Questions about Blind Coders\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#faq \"Questions about Blind Coders\""
+    ]
+   },
+   {
+    "check": "same-action",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Download for Windows\"",
+    "msg": "\"Download for Windows\" appears 3 times in different looks: 44px and 64px tall, labels at 16px and 20px",
+    "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "same-action"
+    ],
+    "wheres": [
+     "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Download for Windows\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.wrap > div.grid > div.span-6.start-7 > h3 \"Blind testers wanted\"",
+    "msg": "h3 headings in 3 sizes, 18px (\"Voice commands for the e\") to 28px (x1.56)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > div.span-6.start-7 > h3 \"Blind testers wanted\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.closing__links > div.grid > div.span-4.stack-4 > a.nav__logo \"B Blind Coders\"",
+    "msg": "left edge at 103.5px, 23.5px off the page margin at 80px (68 elements, like span.mark.mark--initial)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.closing__links > div.grid > div.span-4.stack-4 > a.nav__logo \"B Blind Coders\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#how / section#faq",
+    "msg": "520px between these sections, +158% against the median 202px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#how / section#faq"
+    ]
+   },
+   {
+    "check": "loop-cycle",
+    "where": "article.card.card--row:nth-of-type(1) > div.panel > div.stage.stage--fade-b > div.at-rise.fit",
+    "msg": "a fragment loop of 18.0 s: the card loops cycle in 2.5-4 s and repeat",
+    "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "loop-cycle"
+    ],
+    "wheres": [
+     "article.card.card--row:nth-of-type(1) > div.panel > div.stage.stage--fade-b > div.at-rise.fit"
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#facts \"Blind Coders in numbers\"",
+    "msg": "62% of the section is empty: 448px under its last (div.grid), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#facts \"Blind Coders in numbers\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#core \"Core 30 commandsLearn these first. The o\"",
+    "msg": "the section's content does not fit it: its content is 49px taller than the section (scrollHeight 1849, clientHeight 1800); its lowest content ends 1773px below its top, past 1728px (the section less 72px of bottom padding); its first screen group ends 904px below its top, past 828px (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#core \"Core 30 commandsLearn these first. The o\"",
+     "#core section.section.g2 \"Core 30 commandsLearn these firs\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#faq \"Questions about Blind Coders Does Blind \"",
+    "msg": "the section's content does not fit it: its lowest content ends 843px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#faq \"Questions about Blind Coders Does Blind \""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.wrap > div.grid > div.span-3:nth-of-type(1) > p.t-stat.mo-cr \"5678901234567890123456789012345645678901\"",
+    "msg": "a clipped carousel: its window runs 80-382px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > div.span-3:nth-of-type(1) > p.t-stat.mo-cr \"5678901234567890123456789012345645678901\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.wrap > div.grid > div.span-3:nth-of-type(2) > p.t-stat.mo-cr \"34567890123012345678901234567890\"",
+    "msg": "a clipped carousel: its window runs 406-708px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > div.span-3:nth-of-type(2) > p.t-stat.mo-cr \"34567890123012345678901234567890\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.wrap > div.grid > div.span-3:nth-of-type(3) > p.t-stat.mo-cr \"2345678901234567890123456789012323456789\"",
+    "msg": "a clipped carousel: its window runs 732-1034px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > div.span-3:nth-of-type(3) > p.t-stat.mo-cr \"2345678901234567890123456789012323456789\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-term__screen > div.ui-term__track > div.ui-term__ln.ui-term__cmd:nth-of-type(1) > span.ui-term__typed \"bin/test --all\"",
+    "msg": "cut 6px at the right by the overflow of div.stage > div.at-rise.fit > div.ui.ui-panel > div.ui-term__screen",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.ui-term__screen > div.ui-term__track > div.ui-term__ln.ui-term__cmd:nth-of-type(1) > span.ui-term__typed \"bin/test --all\""
+    ]
+   },
+   {
+    "check": "hole",
+    "where": "section#core \"Core 30 commands\"",
+    "msg": "an empty hole 192x304px inside the section (36% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hole"
+    ],
+    "wheres": [
+     "section#core \"Core 30 commands\""
+    ]
+   },
+   {
+    "check": "fold-action",
+    "where": "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary",
+    "msg": "the hero's main button \"Download for Windows\" shows only 5px of itself at the bottom of the first screen (844px tall): it is not seen on load",
+    "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "fold-action"
+    ],
+    "wheres": [
+     "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary"
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#facts section.section \"Blind Coders in numbersVersion 0\"",
+    "msg": "its content fills 26% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#facts section.section \"Blind Coders in numbersVersion 0\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#how section.section \"Install Blind Coders, then speak\"",
+    "msg": "its content fills 44% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#how section.section \"Install Blind Coders, then speak\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#commands section.section.g2 \"Commands for the whole job. Edit\"",
+    "msg": "1971px, 2.34 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#commands section.section.g2 \"Commands for the whole job. Edit\""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#facts section.section \"Blind Coders in numbersVersion 0\"",
+    "msg": "629px tall; one screen under the nav is 844px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#facts section.section \"Blind Coders in numbersVersion 0\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#facts section.section \"Blind Coders in numbersVersion 0\"",
+    "msg": "framed, 54px of #core section.section.g2 \"Core 30 commandsLearn these firs\" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#facts section.section \"Blind Coders in numbersVersion 0\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers S\"",
+    "msg": "ends at y 919, past the fold (844): 1.09 screens tall",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers S\""
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers s\"",
+    "msg": "with a 34-character h1 (heroes.json maxChars): ends at y 919, past the fold (844): 1.09 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers s\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"B Blind Coders\"",
+    "msg": "the nav is lopsided: its first item starts 7px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.wrap > div.group > div.mo-mq > button.loop-pause.mo-mq__pause",
+    "msg": "lies over the text \"Optional AI explanation\" (li:nth-of-type(12) > span.rows__value) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-files > ul.ui-files__grid > li.ui-file:nth-of-type(4) > span.ui-file__name \"Returns process\"",
+    "msg": "cut 53px at the right by the overflow of div.wrap > div.grid > article.card.card--row:nth-of-type(2) > div.panel: a fragment run out through its panel's edge (and 1 more like it: \"Confluence\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "p.t-stat.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(1) \"5\"",
+    "msg": "cut 7px at the top by the overflow of div.wrap > div.grid > div.span-3:nth-of-type(1) > p.t-stat.mo-cr (inside a held section or scroll scene, whose motion --quick does not check) (and 55 more like it: \"6\", \"7\", \"8\", \"9\", ...)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#facts > div.wrap > div.grid \"5678901234567890123456789012345645678901\"",
+    "msg": "starts an animation (1.4 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-cr__strip (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.at-corner.fit > div.ui.ui-panel > div.ui-diff__hunk > span \"@@ -38,10 +38,11 @@\"",
+    "msg": "2 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"@@ -38,10 +38,11 @@\" in #797770 on #fbf8f9 at 4.25:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#core / section#how",
+    "msg": "140px between these sections, -31% against the median 202px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / footer#contact",
+    "msg": "uneven space at the edge of a band: 57px outside its edge, 113px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary \"Download for Windows\"",
+    "msg": "stands 672px across from the nearest text of its block (\"Voice IDE for blind developers\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Questions about Blind Coders\"",
+    "msg": "3 sections over 90 words a screen outside the UI mocks (\"Questions about Blind Co\" 134, \"Core 30 commands\" 115, \"Install Blind Coders, th\" 112); 74 words a screen across the page (667 words in 9 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "font-load",
+    "where": "h1#hero-h \"Epilogue\"",
+    "msg": "\"Epilogue\" is asked for by --font-display, --font-text, the h1, the h2s and the body text but never loaded (no font link or @font-face loads it): it shows in its fallback",
+    "fix": "load every family the type asks for: name it in the font link as start.mjs prints it, spelt as Google Fonts spells it, or ask for a family the page loads",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "font-load",
+    "where": "div.ly-collage.span-6 > div.ly-collage__set:nth-of-type(1) > div.ly-piece.bc-piece:nth-of-type(1) > p.say \"JetBrains Mono\"",
+    "msg": "\"JetBrains Mono\" is asked for by --font-mono and the body text but never loaded (no font link or @font-face loads it): it shows in its fallback",
+    "fix": "load every family the type asks for: name it in the font link as start.mjs prints it, spelt as Google Fonts spells it, or ask for a family the page loads",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#how \"Install Blind Coders, then speak\"",
+    "msg": "40% of the section is empty: 288px under its last (li:nth-of-type(4)), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"download for windows\"",
+    "msg": "\"download for windows\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui-diff__sug > div.ui-diff__ln > span.ui-diff__code > span.k:nth-of-type(2) \"const\"",
+    "msg": "with scripts switched off (a blocked or failed script) 4 lines stay hidden on screen 4, 1.5 s after load (opacity 0) inside a drawn mock: \"await\", \"post\", \"cfg.timeout\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hidden-content",
+    "where": "div.ui-diff__sug > div.ui-diff__ln > span.ui-diff__code > span.k:nth-of-type(3) \"await\"",
+    "msg": "with reduced motion asked for 3 lines stay hidden on screen 4, 0.7 s after it was scrolled to (opacity 0) inside a drawn mock: \"post\", \"cfg.timeout\": the page shows it only when a script reveals it",
+    "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#how / section#faq",
+    "msg": "520px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#how \"Install Blind Coders, then speakWindows \"",
+    "msg": "the content fills 42.2% of the section's height (380 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-rise.fit > div.ui.ui-panel > div.ui-term__head > span.ui-term__title \"harbor/blind-coders\"",
+    "msg": "shortened with an ellipsis",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-term__screen > div.ui-term__track > div.ui-term__ln.ui-term__done > b \"Done\"",
+    "msg": "cut 6px at the bottom by the overflow of div.group > div.grid > article.card.card--row:nth-of-type(2) > div.panel: a fragment run out through its panel's edge (and 1 more like it: \"in 3.84s\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary \"Download for Windows\"",
+    "msg": "the hero's button \"Download for Windows\" is cut by the bottom of the first screen (51px of its 56px below the fold)",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#core \"Core 30 commands\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--triptych / section#editor",
+    "msg": "116px between these sections, -43% against the median 204px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "unit-break",
+    "where": "div.wrap > div.grid > ol.rows.span-6 > li:nth-of-type(1) \"1. Download the installer Version 0.2.3,\"",
+    "msg": "\"227 MB\" breaks across two lines: the number ends one line and its unit starts the next",
+    "fix": "keep a number with its unit: a no-break space (&nbsp;) between them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-diff__head > span.ui-diff__stat > b:nth-of-type(1) > span.ui-diff__was \"+3\"",
+    "msg": "2 lines of div.ui.ui-panel fade out under its edge (\"+3\", \"−2\"): drawn at a fraction of #3b7545 on #f8f6f6, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui-diff__lines > div.ui-diff__ln:nth-of-type(9) > span.ui-diff__code > span.k \"await\"",
+    "msg": "4 lines of div.ui.ui-panel fade out under its edge (\"await\", \"sleep\", \"backoff(i, cfg.baseMs)\"): drawn at a fraction of #26251e on #ebf5eb, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"564 / 30 / 2321 / 0\"",
+    "exact": false
+   },
+   {
+    "check": "copy-footer-signoff",
+    "msg": "a sign-off line in the footer",
+    "fix": "the footer holds facts: the brand, the year, Privacy, Terms, the credits line (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"Built on VSCodium and...\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 141,
+   "layout": 5
+  }
+ },
+ "open": [
+  {
+   "check": "overlap-text",
+   "where": "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__name \"“search workspace for login”\"",
+   "msg": "lies over the text \"“create file notes”\" (li:nth-of-type(5) > span.rows__name) (and 10 more like it: \"“read the errors”\", \"“next error”\", \"“explain this error”\", \"“run” / “build”\", ...)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__name \"“search workspace for login”\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__value \"Search the whole project\"",
+   "msg": "lies over the text \"New file, confirmed aloud\" (li:nth-of-type(5) > span.rows__value) (and 10 more like it: \"Diagnostics spoken\", \"Walk the problems\", \"Plain-language explanati\", \"Run the project\", ...)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.wrap > ul.rows.core-rows > li:nth-of-type(1) > span.rows__value \"Search the whole project\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-avatar \"JSON\"",
+   "msg": "runs past the edge of its box div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-avatar",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(5) > span.ui-avatar \"JSON\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#how \"Install Blind Coders, then speak\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#how \"Install Blind Coders, then speak\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#faq \"Questions about Blind Coders\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#faq \"Questions about Blind Coders\""
+   ]
+  },
+  {
+   "check": "same-action",
+   "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Download for Windows\"",
+   "msg": "\"Download for Windows\" appears 3 times in different looks: 44px and 64px tall, labels at 16px and 20px",
+   "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "same-action"
+   ],
+   "wheres": [
+    "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Download for Windows\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.wrap > div.grid > div.span-6.start-7 > h3 \"Blind testers wanted\"",
+   "msg": "h3 headings in 3 sizes, 18px (\"Voice commands for the e\") to 28px (x1.56)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > div.span-6.start-7 > h3 \"Blind testers wanted\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#how / section#faq",
+   "msg": "520px between these sections, +158% against the median 202px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#how / section#faq"
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#facts \"Blind Coders in numbers\"",
+   "msg": "62% of the section is empty: 448px under its last (div.grid), in its 720px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#facts \"Blind Coders in numbers\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#core \"Core 30 commandsLearn these first. The o\"",
+   "msg": "the section's content does not fit it: its content is 49px taller than the section (scrollHeight 1849, clientHeight 1800); its lowest content ends 1773px below its top, past 1728px (the section less 72px of bottom padding); its first screen group ends 904px below its top, past 828px (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#core \"Core 30 commandsLearn these first. The o\"",
+    "#core section.section.g2 \"Core 30 commandsLearn these firs\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#faq \"Questions about Blind Coders Does Blind \"",
+   "msg": "the section's content does not fit it: its lowest content ends 843px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#faq \"Questions about Blind Coders Does Blind \""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.wrap > div.grid > div.span-3:nth-of-type(1) > p.t-stat.mo-cr \"5678901234567890123456789012345645678901\"",
+   "msg": "a clipped carousel: its window runs 80-382px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > div.span-3:nth-of-type(1) > p.t-stat.mo-cr \"5678901234567890123456789012345645678901\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.wrap > div.grid > div.span-3:nth-of-type(2) > p.t-stat.mo-cr \"34567890123012345678901234567890\"",
+   "msg": "a clipped carousel: its window runs 406-708px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > div.span-3:nth-of-type(2) > p.t-stat.mo-cr \"34567890123012345678901234567890\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.wrap > div.grid > div.span-3:nth-of-type(3) > p.t-stat.mo-cr \"2345678901234567890123456789012323456789\"",
+   "msg": "a clipped carousel: its window runs 732-1034px, not on the container at 80-1360px; 1 item cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > div.span-3:nth-of-type(3) > p.t-stat.mo-cr \"2345678901234567890123456789012323456789\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.ui-term__screen > div.ui-term__track > div.ui-term__ln.ui-term__cmd:nth-of-type(1) > span.ui-term__typed \"bin/test --all\"",
+   "msg": "cut 6px at the right by the overflow of div.stage > div.at-rise.fit > div.ui.ui-panel > div.ui-term__screen",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.ui-term__screen > div.ui-term__track > div.ui-term__ln.ui-term__cmd:nth-of-type(1) > span.ui-term__typed \"bin/test --all\""
+   ]
+  },
+  {
+   "check": "hole",
+   "where": "section#core \"Core 30 commands\"",
+   "msg": "an empty hole 192x304px inside the section (36% of the screen's height), with content above and below it",
+   "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hole"
+   ],
+   "wheres": [
+    "section#core \"Core 30 commands\""
+   ]
+  },
+  {
+   "check": "fold-action",
+   "where": "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary",
+   "msg": "the hero's main button \"Download for Windows\" shows only 5px of itself at the bottom of the first screen (844px tall): it is not seen on load",
+   "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "fold-action"
+   ],
+   "wheres": [
+    "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary"
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#facts section.section \"Blind Coders in numbersVersion 0\"",
+   "msg": "its content fills 26% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#facts section.section \"Blind Coders in numbersVersion 0\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#how section.section \"Install Blind Coders, then speak\"",
+   "msg": "its content fills 44% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#how section.section \"Install Blind Coders, then speak\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#commands section.section.g2 \"Commands for the whole job. Edit\"",
+   "msg": "1971px, 2.34 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#commands section.section.g2 \"Commands for the whole job. Edit\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#facts section.section \"Blind Coders in numbersVersion 0\"",
+   "msg": "629px tall; one screen under the nav is 844px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#facts section.section \"Blind Coders in numbersVersion 0\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#facts section.section \"Blind Coders in numbersVersion 0\"",
+   "msg": "framed, 54px of #core section.section.g2 \"Core 30 commandsLearn these firs\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#facts section.section \"Blind Coders in numbersVersion 0\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers S\"",
+   "msg": "ends at y 919, past the fold (844): 1.09 screens tall",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers S\""
+   ]
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers s\"",
+   "msg": "with a 34-character h1 (heroes.json maxChars): ends at y 919, past the fold (844): 1.09 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "section.hero.hero--triptych section.hero.hero--triptych \"Voice IDE for blind developers s\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "assets",
+   "where": "(the page)",
+   "msg": "the stylesheet https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap did not load (ERR_TUNNEL_CONNECTION_FAILED): everything here was measured without it",
+   "fix": "fix the path, or remove the reference",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "assets"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "Google Fonts blocked by checker sandbox tunnel ERR_TUNNEL_CONNECTION_FAILED; fonts load in real browsers, system-sans fallback measured"
+  },
+  {
+   "check": "cut-text",
+   "where": "div.grid > div.span-4.stack-4 > a.nav__logo > span.mark.mark--initial \"B\"",
+   "msg": "runs past the edge of its box div.grid > div.span-4.stack-4 > a.nav__logo > span.mark.mark--initial",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.grid > div.span-4.stack-4 > a.nav__logo > span.mark.mark--initial \"B\""
+   ],
+   "reason": "Initial mark B glyph box is kit nav/footer template, visually verified in screenshots"
+  },
+  {
+   "check": "off-grid",
+   "where": "div.closing__links > div.grid > div.span-4.stack-4 > a.nav__logo \"B Blind Coders\"",
+   "msg": "left edge at 103.5px, 23.5px off the page margin at 80px (68 elements, like span.mark.mark--initial)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.closing__links > div.grid > div.span-4.stack-4 > a.nav__logo \"B Blind Coders\""
+   ],
+   "reason": "Footer logo mark offset comes from kit footer-dark template markup"
+  },
+  {
+   "check": "loop-cycle",
+   "where": "article.card.card--row:nth-of-type(1) > div.panel > div.stage.stage--fade-b > div.at-rise.fit",
+   "msg": "a fragment loop of 18.0 s: the card loops cycle in 2.5-4 s and repeat",
+   "fix": "set the loop's cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "loop-cycle"
+   ],
+   "wheres": [
+    "article.card.card--row:nth-of-type(1) > div.panel > div.stage.stage--fade-b > div.at-rise.fit"
+   ],
+   "reason": "Kit voice fragment loop timing is built into tasteskill assets, not page-authored code"
+  }
+ ],
+ "warnCount": 29,
+ "at": "2026-12-28T16:55:33.399Z",
+ "openTold": true
+}

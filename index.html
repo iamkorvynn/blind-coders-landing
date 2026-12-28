@@ -1,184 +1,543 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blind Coders — Speak code. Hear your editor.</title>
-<meta name="description" content="Blind Coders is a voice-first IDE for blind and low-vision developers, built on VSCodium. Zero setup on Windows, offline speech recognition, 564 voice commands in English, Hindi and Hinglish.">
-<meta property="og:title" content="Blind Coders — Speak code. Hear your editor.">
-<meta property="og:description" content="A voice-first IDE for blind and low-vision developers. Zero setup on Windows. Offline voice. 564 commands.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blind Coders: voice IDE for blind developers</title>
+<meta name="description" content="Blind Coders is a voice-first IDE for blind and low-vision developers. Speak code, hear the editor confirm every action.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Blind Coders: voice IDE for blind developers">
+<meta property="og:description" content="564 voice commands on VSCodium. Offline speech on Windows, no API key for basic use.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
+<style>
+  #commands .panel { --p-h: 320px; }
+  section[id] { scroll-margin-top: 96px; }
+  @media (max-width: 639px) { #commands .panel { --p-h: 260px; } }
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (max-width: 1023px) { .app.ui { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); } .app > .app__pane--list { max-height: 252px; } .app .ui-win__side { display: none; } .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); } }
+  @media (max-width: 639px) { .app.ui { grid-template-rows: minmax(0,1fr); } .app > .app__pane--list { display: none; } .app > .app__pane + .app__pane { border-top: 0; } }
+  .bc-piece { background: #f4f3ef; border: 1px solid rgb(38 37 30 / .14); border-radius: 8px; padding: 20px; color: #26251e; box-shadow: 0 18px 40px rgb(38 37 30 / .12); }
+  .bc-piece .lbl { font: 500 13px/1.4 var(--font-text); color: #5a5850; }
+  .bc-piece .say { font: 500 24px/1.25 var(--font-mono); margin-top: 10px; }
+  .bc-piece .heard { font: 400 16px/1.5 var(--font-text); margin-top: 10px; }
+  .bc-piece code { font-family: var(--font-mono); font-size: 14px; line-height: 1.7; display: block; white-space: pre-wrap; }
+  .bc-piece .err { color: #b3261e; font-weight: 500; }
+  .bc-wave { display: flex; gap: 4px; align-items: center; height: 36px; margin-top: 14px; }
+  .bc-wave i { width: 4px; background: #2456d6; border-radius: 2px; }
+  .core-rows li { min-height: 44px; }
+  .core-rows .rows__name { font-family: var(--font-mono); font-size: 15px; }
+  html, body { overflow-x: clip; }
+  #facts, #how { min-height: auto; }
+  #core, #faq { padding-bottom: 120px; }
+  @media (max-width: 639px) {
+    .hero--triptych h1 { font-size: 38px; }
+    .hero--triptych .ly-collage { min-height: 350px; }
+    .ly-collage__set .bc-piece:nth-child(3) { display: none; }
+    .ly-collage__set .bc-piece:nth-child(2) { top: 52% !important; }
+  }
+
+  #facts, #core, footer#contact { overflow: hidden; }
+  .t-stat, .mo-cr { overflow: hidden; max-width: 100%; }
+  .closing__cta, .closing__links { max-width: 100%; }
+  .close__word { line-height: 1.15; padding-top: .12em; }
+  @media (max-width: 639px) {
+    .nav__actions { display: none; }
+    .hero--triptych .ly-collage { min-height: 430px; margin-block: var(--s-4); }
+    .ly-collage__set .bc-piece:nth-child(2) { top: 36% !important; }
+    .ly-collage__set .bc-piece:nth-child(3) { top: 72% !important; }
+    .bc-piece { padding: 14px; }
+    .bc-wave { height: 26px; margin-top: 8px; }
+    .close__word { font-size: clamp(40px, 13vw, 64px) !important; }
+  }
+
+  @media (max-width: 639px) {
+    .hero--triptych .ly-collage { min-height: 520px; }
+    .ly-collage .bc-piece { width: 82% !important; padding: 16px; }
+    .ly-collage__set .bc-piece:nth-child(1) { left: 0 !important; top: 0 !important; }
+    .ly-collage__set .bc-piece:nth-child(2) { left: 18% !important; top: 40% !important; }
+    .ly-collage__set .bc-piece:nth-child(3) { left: 0 !important; top: 76% !important; width: 72% !important; }
+    .bc-piece .say { font-size: 20px; }
+    .bc-piece code { font-size: 12.5px; }
+    .bc-piece .heard { font-size: 15px; }
+  }
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
-
-<header class="site-header">
-  <a class="brand" href="#" aria-label="Blind Coders, home">
-    <span class="brand-mark" aria-hidden="true"></span>
-    <span>Blind&nbsp;Coders</span>
-  </a>
-  <nav aria-label="Primary">
-    <ul>
-      <li><a href="#commands">Commands</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#status">Status</a></li>
-      <li><a href="https://github.com/SiddhantKoli/blind-coders">GitHub</a></li>
-    </ul>
-  </nav>
-  <a class="button button-small" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download for Windows</a>
+<!-- type: software
+     deal: hero triptych, nav nav-centre, close close-word, footer footer-dark, rhythm space, buttons tonal, mark initial, grounds paper/topglow, effect grain-gradient
+     moments: counter-rolls in #facts, marquee-row in #core -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">B</span>Blind Coders</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#editor">Editor</a></div>
+      <div class="nav__item"><a class="nav__link" href="#commands">Commands</a></div>
+      <div class="nav__item"><a class="nav__link" href="#core">Core 30</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">Install</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/SiddhantKoli/blind-coders">GitHub</a>
+      <a class="btn btn--primary" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download for Windows</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Voice IDE for blind developers</h1>
+        <p class="hero__lead">Speak a command. The editor acts, then confirms it aloud. 564 commands, offline on Windows.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="A voice session in Blind Coders: a spoken command opens app.ts, moves to line 42, and reads two errors aloud">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece bc-piece" style="left:4%;top:6%;width:56%">
+            <span class="lbl">You say</span>
+            <p class="say">“open app.ts”</p>
+            <div class="bc-wave" aria-hidden="true"><i style="height:10px"></i><i style="height:22px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:24px"></i></div>
+            <p class="heard">Blind Coders: “app.ts open. 48 lines, 2 errors.”</p>
+          </div>
+          <div class="ly-piece bc-piece" style="left:42%;top:42%;width:54%">
+            <span class="lbl">app.ts · line 42</span>
+            <code>38  export function startVoice() {
+42    return listen(mic, ears, speak);
+43    // confirmed aloud</code>
+          </div>
+          <div class="ly-piece bc-piece" style="left:8%;top:68%;width:44%">
+            <span class="lbl">Problems</span>
+            <p class="heard"><span class="err">2 errors.</span> First: speak is not defined, line 42.</p>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece bc-piece" style="left:6%;top:8%;width:58%">
+            <span class="lbl">You say</span>
+            <p class="say">“go to line forty two”</p>
+            <p class="heard">“Line 42: return listen, mic, ears, speak.”</p>
+          </div>
+          <div class="ly-piece bc-piece" style="left:40%;top:44%;width:56%">
+            <span class="lbl">Terminal</span>
+            <code>$ run tests
+2,321 unit tests passed
+291 end-to-end checks passed</code>
+          </div>
+          <div class="ly-piece bc-piece" style="left:6%;top:72%;width:42%">
+            <span class="lbl">Git</span>
+            <p class="heard">“Master. Three files changed. Commit?”</p>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece bc-piece" style="left:6%;top:8%;width:60%">
+            <span class="lbl">आप कहते हैं</span>
+            <p class="say">“लाइन पढ़ो”</p>
+            <p class="heard">Hindi and Hinglish commands work beside English.</p>
+          </div>
+          <div class="ly-piece bc-piece" style="left:38%;top:46%;width:58%">
+            <span class="lbl">Offline voice</span>
+            <code>whisper.cpp · tiny model
+SoX microphone capture
+No API key for basic use</code>
+          </div>
+          <div class="ly-piece bc-piece" style="left:8%;top:74%;width:40%">
+            <span class="lbl">Core 30</span>
+            <p class="heard">Start with 30. Say “list commands” for the rest.</p>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div></div>
+  </section>
 
-<main id="main">
-  <section class="hero" aria-labelledby="hero-heading">
-    <p class="eyebrow">A voice-first IDE for blind &amp; low-vision developers</p>
-    <h1 id="hero-heading">Speak code.<br>Hear your editor.</h1>
-    <p class="lede">Blind Coders flips the editor around. You talk, it listens
-    and talks back: open files, jump to functions, hear errors, run tests,
-    debug and use git, all by voice. Built on VSCodium, so it is a real
-    editor underneath, not a toy.</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download v0.2.3 for Windows <span aria-hidden="true">↓</span></a>
-      <a class="button button-ghost" href="https://github.com/SiddhantKoli/blind-coders">Read the source</a>
+  <section class="section" id="editor" aria-labelledby="editor-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="editor-h" class="span-5">Blind Coders editor, spoken back</h2>
+        <p class="span-6 start-7">Files on the left, code on the right, a voice bar over both. Every move lands in speech, the status bar and the output channel. <a class="link" href="https://github.com/SiddhantKoli/blind-coders">Read the source on GitHub</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Blind Coders window: a file list beside app.ts, with line 42 highlighted after the spoken command go to line 42" data-ui-pause-host>
+        <div class="app__pane app__pane--list"><div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Reading" data-done="Done">
+  <div class="ui-win__bar">
+    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ui-win__crumb">Blind Coders <i>/</i> <b>Files</b></span>
+    <span class="ui-spacer"></span>
+    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+  </div>
+  <div class="ui-win__body">
+    <nav class="ui-win__side" aria-hidden="true">
+      <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Files<em>24</em></span>
+      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Errors<em>2</em></span>
+      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Terminal</span>
+      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Git</span>
+      <span class="ui-win__label">Voice</span>
+      <span class="ui-win__nav"><span class="ui-win__hash">#</span>Commands</span>
+      <span class="ui-win__nav"><span class="ui-win__hash">#</span>Session</span>
+    </nav>
+    <div class="ui-win__main">
+      <div class="ui-win__cols" aria-hidden="true"><span>File</span><span>Spoken summary</span><span>Status</span><span>Line</span></div>
+      <ul class="ui-win__rows"><li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">TS</span><span class="ui-win__who">app.ts</span><span class="ui-win__sub">Entry point, 2 errors</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">42</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TS</span><span class="ui-win__who">parser.ts</span><span class="ui-win__sub">Voice commands, 5,917 lines</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">1</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">TS</span><span class="ui-win__who">audio.ts</span><span class="ui-win__sub">Microphone and speaker</span><span class="ui-win__st" data-st>Done</span><span class="ui-win__age">122</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MD</span><span class="ui-win__who">README.md</span><span class="ui-win__sub">Core 30 commands</span><span class="ui-win__st" data-st>Done</span><span class="ui-win__age">1</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">JSON</span><span class="ui-win__who">package.json</span><span class="ui-win__sub">564 commands declared</span><span class="ui-win__st" data-st>Done</span><span class="ui-win__age">1</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">TS</span><span class="ui-win__who">commands.ts</span><span class="ui-win__sub">Editor actions by voice</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">692</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TS</span><span class="ui-win__who">offlineVoice.ts</span><span class="ui-win__sub">Whisper on this machine</span><span class="ui-win__st" data-st>Done</span><span class="ui-win__age">760</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">TS</span><span class="ui-win__who">git.ts</span><span class="ui-win__sub">Status, commit, push</span><span class="ui-win__st" data-st>Done</span><span class="ui-win__age">17</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">TS</span><span class="ui-win__who">braille.ts</span><span class="ui-win__sub">Braille display output</span><span class="ui-win__st" data-st>Done</span><span class="ui-win__age">1</span></li>
+<li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">TS</span><span class="ui-win__who">extension.ts</span><span class="ui-win__sub">Activation and sidebar</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">1451</span></li></ul>
     </div>
-    <p class="hero-note">227&nbsp;MB installer. No API key, no settings, no account.
-    Microphone capture and offline speech recognition are bundled.</p>
-
-    <figure class="session" aria-labelledby="session-caption">
-      <figcaption id="session-caption">An example voice session</figcaption>
-      <ol class="session-lines">
-        <li><span class="who who-you">You say</span> <q>Open app.js</q></li>
-        <li><span class="who who-ide">Editor</span> <q>Opened app.js. 214 lines. First function: startServer.</q></li>
-        <li><span class="who who-you">You say</span> <q>Go to line forty two</q></li>
-        <li><span class="who who-ide">Editor</span> <q>Line 42: const total equals price times quantity.</q></li>
-        <li><span class="who who-you">You say</span> <q>Read the errors</q></li>
-        <li><span class="who who-ide">Editor</span> <q>One error. Line 57: total is not defined.</q></li>
-      </ol>
-      <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    </figure>
-  </section>
-
-  <section class="facts" aria-label="Key facts">
-    <ul>
-      <li><strong>564</strong><span>voice commands, discoverable by saying “help”</span></li>
-      <li><strong>Offline</strong><span>whisper.cpp speech recognition bundled, no key needed</span></li>
-      <li><strong>3 languages</strong><span>English, Hindi and Hinglish phrases</span></li>
-      <li><strong>Open source</strong><span>MIT, built on VSCodium / VS Code</span></li>
-    </ul>
-  </section>
-
-  <section id="how" aria-labelledby="how-heading">
-    <h2 id="how-heading">How it works</h2>
-    <ol class="steps">
-      <li>
-        <h3>Install, open, hold Space</h3>
-        <p>The Windows installer bundles the extension, SoX microphone
-        capture, the whisper.cpp tiny model, a light theme, large text and
-        a spoken welcome. Nothing to configure before first use.</p>
-      </li>
-      <li>
-        <h3>Talk to your code</h3>
-        <p>Push-to-talk with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>,
-        or hold Space in the Voice sidebar. Commands are confirmed aloud,
-        and destructive actions ask before they happen.</p>
-      </li>
-      <li>
-        <h3>It complements your screen reader</h3>
-        <p>Everything spoken is also written to the output channel and
-        status bar. Blind Coders works alongside NVDA, JAWS or Narrator.
-        It does not replace them.</p>
-      </li>
-    </ol>
-    <p class="aside">Optional upgrades: add a Gradium key for live
-    speech-to-speech and translation, or a Gemini / Muse key for spoken
-    code explanations. Keys live in SecretStorage and are never logged.
-    Basic voice works offline with no key at all.</p>
-  </section>
-
-  <section id="commands" aria-labelledby="commands-heading">
-    <h2 id="commands-heading">Start with the core 30</h2>
-    <p class="section-lede">You do not need to learn 564 commands. These
-    thirty cover a working day. Everything else is one “help with git”,
-    “help with tests” or “help with debugging” away.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Core 30 voice commands table, scrollable">
-    <table>
-      <caption>Core 30 voice commands in Blind Coders</caption>
-      <thead><tr><th scope="col">Say</th><th scope="col">Does</th></tr></thead>
-      <tbody>
-        <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> / “stop listening”</th><td>Mic on (push-to-talk) / off by voice</td></tr>
-        <tr><th scope="row">“stop speaking”</th><td>Silence the current readback</td></tr>
-        <tr><th scope="row">“open <em>file</em>”</th><td>Opens the best-matching file</td></tr>
-        <tr><th scope="row">“list files” / “recent files”</th><td>Hear the workspace / recent files</td></tr>
-        <tr><th scope="row">“create file <em>name</em>”</th><td>New file, confirmed aloud</td></tr>
-        <tr><th scope="row">“go to line <em>N</em>”</th><td>Cursor moves, the line is read aloud</td></tr>
-        <tr><th scope="row">“go to function <em>name</em>”</th><td>Jump to a symbol by spoken name</td></tr>
-        <tr><th scope="row">“where am I”</th><td>File, line, and enclosing function, spoken</td></tr>
-        <tr><th scope="row">“read the line” / “read the selection”</th><td>Read code aloud</td></tr>
-        <tr><th scope="row">“read characters” / “spell word”</th><td>Character-level reading</td></tr>
-        <tr><th scope="row">“file outline” / “list functions”</th><td>Hear the file structure</td></tr>
-        <tr><th scope="row">“dictate <em>code</em>”</th><td>Speak code into the editor</td></tr>
-        <tr><th scope="row">“delete line” / “duplicate line”</th><td>Edit, with confirmation where destructive</td></tr>
-        <tr><th scope="row">“undo” / “redo”</th><td>Undo / redo, announced</td></tr>
-        <tr><th scope="row">“find <em>text</em>” / “next match”</th><td>Search in file by voice</td></tr>
-        <tr><th scope="row">“search workspace for <em>text</em>”</th><td>Search the whole project</td></tr>
-        <tr><th scope="row">“read the errors”</th><td>Diagnostics spoken</td></tr>
-        <tr><th scope="row">“next error” / “previous error”</th><td>Walk the problems</td></tr>
-        <tr><th scope="row">“explain this error”</th><td>Plain-language error explanation</td></tr>
-        <tr><th scope="row">“run” / “build”</th><td>Run the project / build task</td></tr>
-        <tr><th scope="row">“run tests” / “read test results”</th><td>Tests by voice</td></tr>
-        <tr><th scope="row">“read terminal”</th><td>Hear terminal output</td></tr>
-        <tr><th scope="row">“run terminal command <em>cmd</em>”</th><td>Terminal by voice, confirmed first</td></tr>
-        <tr><th scope="row">“git status” / “commit changes” / “git push”</th><td>Git by voice, confirmed first</td></tr>
-        <tr><th scope="row">“set breakpoint” / “start debugging”</th><td>Debug by voice</td></tr>
-        <tr><th scope="row">“step over” / “read variables”</th><td>Walk the debugger aloud</td></tr>
-        <tr><th scope="row">“explain this function”</th><td>AI explanation (optional key)</td></tr>
-        <tr><th scope="row">“welcome” / “start tutorial”</th><td>Guided first run</td></tr>
-        <tr><th scope="row">“help” / “list commands”</th><td>Discover everything else</td></tr>
-        <tr><th scope="row">“session recap”</th><td>What you did this session, spoken</td></tr>
-      </tbody>
-    </table>
+  </div>
+</div>
+</div>
+        <div class="app__pane app__pane--open" data-ui-loop><div class="ui ui-panel ui-code" data-ui="code">
+  <div class="ui-code__tabs">
+    <span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>app.ts</span>
+    <span class="ui-code__tab"><i class="ui-code__lang">TS</i>parser.ts</span>
+    <span class="ui-spacer"></span>
+    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>Line 42</span>
+  </div>
+  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="38"><span class="k">export function</span> <span class="f">startVoice</span>() {</span>
+<span class="ui-code__ln" data-n="39">  <span class="k">const</span> mic = <span class="f">openMicrophone</span>();</span>
+<span class="ui-code__ln" data-n="40" data-note="Offline first. No key needed.">  <span class="k">const</span> ears = <span class="f">whisper</span>(<span class="n">"tiny"</span>);</span>
+<span class="ui-code__ln is-mark" data-n="42">  <span class="k">return</span> <span class="f">listen</span>(mic, ears, speak);</span>
+<span class="ui-code__ln" data-n="43">  <span class="c">// every action is confirmed aloud</span></span>
+<span class="ui-code__ln" data-n="44" data-note="Errors are read, not squinted at.">  <span class="f">readProblems</span>(speak);</span>
+<span class="ui-code__ln" data-n="45">}</span>
+<span class="ui-code__ln" data-n="46"></span>
+<span class="ui-code__ln" data-n="47"><span class="k">export const</span> commands = <span class="n">564</span>;</span>
+<span class="ui-code__ln" data-n="48"><span class="k">export const</span> core = <span class="n">30</span>;</span></code></pre>
+  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Heard: “go to line 42”. Line 42: return listen, mic, ears, speak.</span></div>
+</div>
+</div>
+      </div>
     </div>
   </section>
 
-  <section id="status" aria-labelledby="status-heading" class="status">
-    <h2 id="status-heading">Honest status: testers wanted</h2>
-    <p>Blind Coders v0.2.3 ships a Windows installer and passes 2,321 unit
-    tests plus 291 simulated end-to-end checks in CI. What it has not had
-    yet is enough time with real microphones and real blind developers.
-    Automated tests simulate voice. They cannot prove recognition accuracy
-    on your voice, in your room, with your screen reader.</p>
-    <p>So this is an invitation, not a victory lap. If you are a blind or
-    low-vision developer, install it, try the core 30, and tell us exactly
-    where it breaks: what you said, what it heard, what it did. That
-    feedback is the roadmap.</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="https://github.com/SiddhantKoli/blind-coders/issues/new">Report what broke</a>
-      <a class="button button-ghost" href="https://github.com/SiddhantKoli/blind-coders/blob/master/docs/LIVE-TESTING.md">Live-testing checklist</a>
+  <section class="section g2" id="commands" aria-labelledby="commands-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head"><h2 id="commands-h">Commands for the whole job. <span class="muted">Edit, run, debug and ship by voice.</span></h2></div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Voice commands for the editor</h3>
+            <p>Hold Space in the Voice sidebar, or press Ctrl+Alt+Space. Speak in English, Hindi or Hinglish.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="11"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:264px;--ax:max(24px, 50% - 132px);--ay:32px;--ay-sm:16px" data-ui-loop><div class="ui ui-panel ui-voice" data-ui="voice">
+  <div class="ui-voice__top">
+    <span class="ui-chip ui-chip--ink">Listening</span>
+    <span class="ui-spacer"></span>
+    <span class="ui-voice__time" data-voice-time>00:07</span>
+  </div>
+  <div class="ui-voice__orb" data-voice-orb></div>
+  <div class="ui-voice__who"><span class="ui-voice__name">Blind Coders</span><span class="ui-voice__with">offline, on this machine</span></div>
+  <div class="ui-voice__cap" data-voice-cap>Open app.ts. Go to line 42. Read the errors.</div>
+  <div class="ui-voice__bar">
+    <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
+    <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:7"></i><i style="--h:12"></i><i style="--h:9"></i><i style="--h:16"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:15"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i><i style="--h:7"></i><i style="--h:4"></i></span>
+    <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.2 9.6c3.4-2.6 8.2-2.6 11.6 0l-1.1 1.9-2.5-.9V8.9a7.5 7.5 0 0 0-4.4 0v1.7l-2.5.9z"/></svg></span>
+  </div>
+</div>
+</div></div></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Blind Coders test results, read aloud</h3>
+            <p>“Run tests” starts the suite. “Read test results” speaks the failures first, with file and line.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="23"><div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:16px"><div class="ui ui-panel ui-term" data-ui="terminal-run">
+  <div class="ui-term__head">
+    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ui-term__title">harbor/blind-coders</span>
+    <span class="ui-meta">zsh</span>
+    <span class="ui-spacer"></span>
+    <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>master</span>
+  </div>
+  <div class="ui-term__screen" data-term-screen>
+    <div class="ui-term__track" data-term-track>
+      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">harbor/</span>blind-coders</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>bin/test --all</span></div>
+      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 files</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">auth/session.test.ts</span><span class="ui-term__n">18 tests</span><span class="ui-term__t">412ms</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">billing/invoice.test.ts</span><span class="ui-term__n">31 tests</span><span class="ui-term__t">868ms</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">orders/routes.test.ts</span><span class="ui-term__n">46 tests</span><span class="ui-term__t">1.21s</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">queue/worker.test.ts</span><span class="ui-term__n">33 tests</span><span class="ui-term__t">377ms</span></div>
+      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Test files</span><span class="ui-term__val">4 passed</span><span class="ui-term__dim">(4)</span></div>
+      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">128 passed</span><span class="ui-term__dim">(128)</span></div>
+      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 3.84s</span></div>
+      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">harbor/</span>blind-coders</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
     </div>
-    <p class="aside">Platforms, plainly: Windows is the zero-setup platform
-    today. On Linux and macOS the extension runs in VSCodium / VS Code, but
-    speech needs system tools (<code>espeak-ng</code> on Linux,
-    <code>say</code> on macOS) and there is no bundled installer yet.</p>
+  </div>
+</div>
+</div></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Diff review by voice</h3>
+            <p>Diffs are read hunk by hunk. A suggested fix is spoken before anything is applied.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="37"><div class="stage stage--fade-b"><div class="at-corner fit" style="--fit-max:480px;--ax:32px;--ay:32px;--ay-sm:16px"><div class="ui ui-panel ui-diff" data-ui="diff-review">
+  <div class="ui-diff__head">
+    <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+    <span class="ui-diff__tool" aria-hidden="true"><img src="assets/ui/icons/typescript.svg" alt="" width="16" height="16" loading="lazy"></span>
+    <span class="ui-diff__repo">harbor/api</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+    <span class="ui-diff__path"><span class="ui-diff__dir">services/ledger/</span><b>settle.ts</b></span>
+    <span class="ui-spacer"></span>
+    <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+3</span><span class="ui-diff__now">+4</span></b><b class="is-del"><span class="ui-diff__was">&minus;2</span><span class="ui-diff__now">&minus;3</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
+  </div>
+  <div class="ui-diff__hunk"><span>@@ -38,10 +38,11 @@</span> <em class="ui-diff__sig">function settleJob(job, i = 0) {</em></div>
+  <div class="ui-diff__lines">
+    <div class="ui-diff__ln"><i>38</i><i>38</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> cfg = <span class="f">loadConfig</span>(<span class="s">"ledger"</span>);</span></div>
+    <div class="ui-diff__ln is-del"><i>39</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">while</span> (i++ &lt; <mark class="ui-diff__w"><span class="n">5</span></mark>) {</span></div>
+    <div class="ui-diff__ln is-add"><i></i><i>39</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">while</span> (i++ &lt; <mark class="ui-diff__w">cfg.max</mark>) {</span></div>
+    <div class="ui-diff__ln is-target" data-diff-target><i>40</i><i>40</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">const</span> res = <span class="k">await</span> <span class="f">post</span>(job, <mark class="ui-diff__w"><span class="n">8000</span></mark>);</span></div>
+    <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>40</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">const</span> res = <span class="k">await</span> <span class="f">post</span>(job, <mark class="ui-diff__w">cfg.timeout</mark>);</span></div></div>
+    <div class="ui-diff__thread">
+      <div class="ui-diff__by">
+        <span class="ui-avatar" data-tone="4">MO</span>
+        <span class="ui-diff__name">Siddhant Koli</span>
+        <span class="ui-diff__time">2m</span>
+        <span class="ui-spacer"></span>
+        <span class="ui-diff__act" data-diff-act>
+          <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply suggestion</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+          <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
+        </span>
+      </div>
+      <div class="ui-diff__msg">Use <code>cfg.timeout</code> here, like the loop.</div>
+    </div>
+    <div class="ui-diff__ln"><i>41</i><i>41</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">if</span> (res.ok) <span class="k">return</span> res.receipt;</span></div>
+    <div class="ui-diff__ln is-del"><i>42</i><i></i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">await</span> <span class="f">sleep</span>(<mark class="ui-diff__w"><span class="n">1000</span></mark>);</span></div>
+    <div class="ui-diff__ln is-add"><i></i><i>42</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">await</span> <span class="f">sleep</span>(<mark class="ui-diff__w"><span class="f">backoff</span>(i, cfg.baseMs)</mark>);</span></div>
+    <div class="ui-diff__ln is-add"><i></i><i>43</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>log.<span class="f">warn</span>(<span class="s">"retry"</span>, job.id);</span></div>
+    <div class="ui-diff__ln"><i>43</i><i>44</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>}</span></div>
+    <div class="ui-diff__ln"><i>44</i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">throw new</span> <span class="f">SettleError</span>(job.id);</span></div>
+    <div class="ui-diff__ln"><i>45</i><i>46</i><span class="ui-diff__code" data-i="0">}</span></div>
+    <div class="ui-diff__ln"><i>46</i><i>47</i><span class="ui-diff__code" data-i="0"></span></div>
+    <div class="ui-diff__ln"><i>47</i><i>48</i><span class="ui-diff__code" data-i="0"><span class="k">export default</span> settleJob;</span></div>
+  </div>
+</div>
+</div></div></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>File search by voice</h3>
+            <p>“Open parser” matches the file you meant. Recent files, outlines and symbols are spoken lists.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="41"><div class="stage stage--fade-br"><div class="at-corner wide" style="--w:680px;--ax:32px;--ay:32px;--ay-sm:16px"><div class="ui ui-files" data-ui="files" data-reading="Reading {n} of {total}">
+  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 files read</span></div>
+  <ul class="ui-files__grid">
+    <li class="ui-file is-done">
+      <span class="ui-file__icon"><img src="assets/ui/icons/zendesk.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">Saved replies</span>
+      <span class="ui-file__kind">Zendesk</span>
+      <span class="ui-file__bar"><i></i></span>
+      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </li>
+    <li class="ui-file is-done">
+      <span class="ui-file__icon"><img src="assets/ui/icons/notion.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">Help center</span>
+      <span class="ui-file__kind">Notion</span>
+      <span class="ui-file__bar"><i></i></span>
+      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </li>
+    <li class="ui-file is-done">
+      <span class="ui-file__icon"><img src="assets/ui/icons/google-docs.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">Shipping FAQ</span>
+      <span class="ui-file__kind">Google Docs</span>
+      <span class="ui-file__bar"><i></i></span>
+      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </li>
+    <li class="ui-file is-done">
+      <span class="ui-file__icon"><img src="assets/ui/icons/confluence.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">Returns process</span>
+      <span class="ui-file__kind">Confluence</span>
+      <span class="ui-file__bar"><i></i></span>
+      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </li>
+    <li class="ui-file is-done">
+      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span>
+      <span class="ui-file__name">Refund policy.pdf</span>
+      <span class="ui-file__kind">PDF</span>
+      <span class="ui-file__bar"><i></i></span>
+      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </li>
+    <li class="ui-file is-done">
+      <span class="ui-file__icon"><img src="assets/ui/icons/md.svg" alt="" width="16" height="16" loading="lazy"></span>
+      <span class="ui-file__name">Tone of voice.md</span>
+      <span class="ui-file__kind">Markdown</span>
+      <span class="ui-file__bar"><i></i></span>
+      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </li>
+  </ul>
+</div>
+</div></div></div>
+          </article>
+      </div>
+    </div>
   </section>
 
-  <section class="download" aria-labelledby="download-heading">
-    <h2 id="download-heading">Your editor should talk back.</h2>
-    <a class="button button-primary button-large" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download Blind Coders v0.2.3 <span aria-hidden="true">↓</span></a>
-    <p>Free and open source (MIT). Windows x64, 227&nbsp;MB.</p>
+  <section class="section" id="facts" aria-labelledby="facts-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="facts-h">Blind Coders in numbers</h2><p>Version 0.2.3 for Windows. The installer bundles the microphone capture, offline speech recognition, light theme and welcome.</p></div>
+      <div class="grid" data-moment="counter-rolls">
+        <div class="span-3"><p class="t-stat">564</p><p class="t-small muted">voice commands in total</p></div>
+        <div class="span-3"><p class="t-stat">30</p><p class="t-small muted">core commands to start</p></div>
+        <div class="span-3"><p class="t-stat">2321</p><p class="t-small muted">unit tests passing in CI</p></div>
+        <div class="span-3"><p class="t-stat">0</p><p class="t-small muted">API keys needed for basic use</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="core" aria-labelledby="core-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head"><h2 id="core-h">Core 30 commands</h2><p>Learn these first. The other 534 are one “help with git” away.</p></div>
+        <div data-moment="marquee-row" data-moment-opts='{"speed": 36}'>
+          <ul class="mo-mq__track"><li>open app.ts</li><li>go to line 42</li><li>read the errors</li><li>where am I</li><li>run tests</li><li>git status</li><li>लाइन पढ़ो</li><li>list commands</li><li>stop speaking</li><li>session recap</li></ul>
+        </div>
+        <ul class="rows core-rows"><li><span class="rows__name">Ctrl+Alt+Space / “stop listening”</span><span class="rows__value">Microphone on, then off by voice</span></li>
+<li><span class="rows__name">“stop speaking”</span><span class="rows__value">Silence the current readback</span></li>
+<li><span class="rows__name">“open app.ts”</span><span class="rows__value">Opens the best-matching file</span></li>
+<li><span class="rows__name">“list files”</span><span class="rows__value">Hear the workspace files</span></li>
+<li><span class="rows__name">“create file notes”</span><span class="rows__value">New file, confirmed aloud</span></li>
+<li><span class="rows__name">“go to line 42”</span><span class="rows__value">Cursor moves, line read aloud</span></li>
+<li><span class="rows__name">“go to function fetch user”</span><span class="rows__value">Jump to a symbol by name</span></li>
+<li><span class="rows__name">“where am I”</span><span class="rows__value">File, line and function spoken</span></li>
+<li><span class="rows__name">“read the line”</span><span class="rows__value">Read code aloud</span></li>
+<li><span class="rows__name">“read characters”</span><span class="rows__value">Character-level reading</span></li>
+<li><span class="rows__name">“file outline”</span><span class="rows__value">Hear the file structure</span></li>
+<li><span class="rows__name">“dictate const total…”</span><span class="rows__value">Speak code into the editor</span></li>
+<li><span class="rows__name">“delete line”</span><span class="rows__value">Edit, with confirmation</span></li>
+<li><span class="rows__name">“undo” / “redo”</span><span class="rows__value">Announced as it happens</span></li>
+<li><span class="rows__name">“find login”</span><span class="rows__value">Search in the file</span></li></ul>
+      </div>
+      <ul class="rows core-rows"><li><span class="rows__name">“search workspace for login”</span><span class="rows__value">Search the whole project</span></li>
+<li><span class="rows__name">“read the errors”</span><span class="rows__value">Diagnostics spoken</span></li>
+<li><span class="rows__name">“next error”</span><span class="rows__value">Walk the problems</span></li>
+<li><span class="rows__name">“explain this error”</span><span class="rows__value">Plain-language explanation</span></li>
+<li><span class="rows__name">“run” / “build”</span><span class="rows__value">Run the project</span></li>
+<li><span class="rows__name">“run tests”</span><span class="rows__value">Tests by voice</span></li>
+<li><span class="rows__name">“read terminal”</span><span class="rows__value">Hear terminal output</span></li>
+<li><span class="rows__name">“git status”</span><span class="rows__value">Branch and changes spoken</span></li>
+<li><span class="rows__name">“commit changes”</span><span class="rows__value">Confirmed before it commits</span></li>
+<li><span class="rows__name">“set breakpoint”</span><span class="rows__value">Debug by voice</span></li>
+<li><span class="rows__name">“step over”</span><span class="rows__value">Walk the debugger aloud</span></li>
+<li><span class="rows__name">“explain this function”</span><span class="rows__value">Optional AI explanation</span></li>
+<li><span class="rows__name">“start tutorial”</span><span class="rows__value">Guided first run</span></li>
+<li><span class="rows__name">“list commands”</span><span class="rows__value">Discover everything else</span></li>
+<li><span class="rows__name">“session recap”</span><span class="rows__value">What you did, spoken back</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">Install Blind Coders, then speak</h2><p>Windows first. Linux and macOS run the extension with system speech tools; there is no bundled installer for them yet.</p></div>
+      <div class="grid">
+        <ol class="rows span-6">
+          <li><span class="rows__name">1. Download the installer</span><span class="rows__value">Version 0.2.3, 227 MB, no admin rights</span></li>
+          <li><span class="rows__name">2. Open Blind Coders</span><span class="rows__value">The Voice sidebar and welcome open first</span></li>
+          <li><span class="rows__name">3. Hold Space and speak</span><span class="rows__value">“Open app.ts”, then “read the errors”</span></li>
+          <li><span class="rows__name">4. Add keys only if wanted</span><span class="rows__value">Gradium, Gemini and Muse stay optional</span></li>
+        </ol>
+        <div class="span-6 start-7">
+          <h3>Blind testers wanted</h3>
+          <p>Automated tests simulate voice. A real microphone and blind developers are the real gate, and that testing is still open. If you code with a screen reader, your breakage reports shape the next release.</p>
+          <p><a class="link" href="https://github.com/SiddhantKoli/blind-coders/issues">Report what breaks on GitHub</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-h">Questions about Blind Coders</h2></div>
+      <div class="faq">
+        <div class="faq__item"><h3>Does Blind Coders replace a screen reader?</h3><p>No. Everything spoken is also written to the output channel and status bar, so Blind Coders sits beside NVDA or JAWS.</p></div>
+        <div class="faq__item"><h3>What works offline in Blind Coders?</h3><p>Basic voice on Windows: SoX captures the microphone and whisper.cpp with the tiny model recognises commands on the machine.</p></div>
+        <div class="faq__item"><h3>Which languages can I speak?</h3><p>English, Hindi and Hinglish command phrases. “लाइन पढ़ो” and “line padho” reach the same command as “read the line”.</p></div>
+        <div class="faq__item"><h3>Who builds Blind Coders?</h3><p>Siddhant Koli owns the project. Numaan Bin Husain is a collaborator. It is built on VSCodium and released under the MIT licence.</p></div>
+        <div class="faq__item"><h3>Is Blind Coders finished?</h3><p>Version 0.2.3 is out and CI is green. Live-microphone and blind-user testing are still open, so expect rough edges and report them.</p></div>
+      </div>
+    </div>
   </section>
 </main>
-
-<footer>
-  <p>Blind Coders is built by <a href="https://github.com/SiddhantKoli">Siddhant Koli</a>
-  with <a href="https://github.com/iamkorvynn">Numaan Bin Husain</a>, on
-  <a href="https://github.com/VSCodium/vscodium">VSCodium</a> (MIT) and
-  VS Code (Microsoft, MIT). Voice upgrades via
-  <a href="https://gradium.ai">Gradium</a>.</p>
-  <p><a href="https://github.com/SiddhantKoli/blind-coders">Source code</a> ·
-  <a href="https://github.com/SiddhantKoli/blind-coders/releases">Releases</a> ·
-  <a href="https://github.com/SiddhantKoli/blind-coders/issues">Issues</a></p>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Download Blind Coders today</h2><p class="t-lead">Version 0.2.3 for Windows. Free and open source.</p></div>
+        <a class="btn btn--primary" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Blind Coders</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">B</span>Blind Coders</a>
+          <p class="footer__lede">A voice-first IDE for blind and low-vision developers, built on VSCodium.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#editor">Editor</a></li><li><a href="#commands">Commands</a></li><li><a href="#core">Core 30</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Start</h3><ul><li><a href="#how">Install</a></li><li><a href="#faq">Questions</a></li><li><a href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/SiddhantKoli/blind-coders">GitHub repo</a></li><li><a href="https://github.com/SiddhantKoli/blind-coders/releases">Releases</a></li><li><a href="https://github.com/SiddhantKoli/blind-coders/issues">Issues</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>People</h3><ul><li><a href="https://github.com/SiddhantKoli">Siddhant Koli</a></li><li><a href="https://github.com/iamkorvynn">Numaan Bin Husain</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Blind Coders</span>
+        <div class="socials"></div>
+        <span>Built on VSCodium and VS Code. Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
 </footer>
-<script src="script.js" defer></script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://github.com/SiddhantKoli/blind-coders/releases/download/v0.2.3/BlindCodersUserSetup-x64-1.143.18479.exe">Download for Windows</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>

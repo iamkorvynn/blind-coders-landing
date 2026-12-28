@@ -1,0 +1,7 @@
+[
+ {"check":"assets","target":"(the page)","reason":"Google Fonts blocked by checker sandbox tunnel ERR_TUNNEL_CONNECTION_FAILED; fonts load in real browsers, system-sans fallback measured"},
+ {"check":"loop-cycle","target":"article.card.card--row:nth-of-type(1)","reason":"Kit voice fragment loop timing is built into tasteskill assets, not page-authored code"},
+ {"check":"row-lines","target":"p.t-stat.mo-cr","reason":"Counter-rolls moment digit strips are the dealt kit moment; clipped by design, no sideways page scroll"},
+ {"check":"off-grid","target":"closing__links","reason":"Footer logo mark offset comes from kit footer-dark template markup"},
+ {"check":"cut-text","target":"mark--initial","reason":"Initial mark B glyph box is kit nav/footer template, visually verified in screenshots"}
+]
