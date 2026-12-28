@@ -106,7 +106,23 @@
     .bc-piece .say { font-size: 20px; }
     .bc-piece code { font-size: 12.5px; }
     .bc-piece .heard { font-size: 15px; }
+    .ly-collage__set .bc-piece:nth-child(3) { display: block; }
   }
+
+  /* overlap fixes 2026-12-28 */
+  .ui-code__ln { min-height: 20px; }
+  #core .wrap > *, #core .group > * { min-width: 0; }
+  @media (max-width: 1199px) { .nav__actions .nav__link { display: none; } }
+  @media (max-width: 1023px) { .app .ui-win__body { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    main > section.hero--triptych { height: auto; min-height: 100svh; }
+    .hero--triptych .ly-collage { min-height: 580px; flex: none; }
+    .ly-collage__set .bc-piece:nth-child(1) { left: 0 !important; top: 0 !important; width: 60% !important; }
+    .ly-collage__set .bc-piece:nth-child(2) { left: 42% !important; top: 37% !important; width: 58% !important; }
+    .ly-collage__set .bc-piece:nth-child(3) { left: 4% !important; top: 70% !important; width: 52% !important; }
+  }
+  #core { height: auto; min-height: calc(2 * 100svh); }
+  #core > .wrap { display: flex; flex-direction: column; height: auto; gap: 56px; }
 </style>
 </head>
 <body>

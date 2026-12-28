@@ -36,7 +36,9 @@ Accessibility is the product; the page has to model it.
 - Epilogue, JetBrains Mono: Google Fonts, SIL Open Font License 1.1
 - Tasteskill kit assets (system/motion/layout/ui fragments/moments):
   from Numaan's installed `design-taste-frontend` skill, pruned to
-  the 28 files the page references (508 KB)
+  the 38 files the page references (604 KB; includes the moment/effect
+  CSS+JS the loaders fetch at runtime, restored 2026-12-28 after an
+  over-prune broke the counter, marquee and panel effect)
 - Product icons in the files fragment (TypeScript, Markdown, Notion,
   Confluence, Google Docs, Zendesk): real third-party marks from the
   kit's icon set, shown as file-type examples only
