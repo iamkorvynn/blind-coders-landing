@@ -213,6 +213,25 @@
   @media (min-width: 640px) and (max-width: 1023px) {
     .ly-collage__set .bc-piece:nth-child(1), .ly-collage__set .bc-piece:nth-child(2), .ly-collage__set .bc-piece:nth-child(3) { width: auto !important; left: auto !important; top: auto !important; }
   }
+
+  /* void/overlap fix 2026-12-28: no section is ever screen-height, at any viewport.
+     Kit height:calc(var(--h)*100svh) + grid rows minmax(0,1fr) caused the numbers/install
+     voids and pushed the giant close word over the footer links. Content height only. */
+  main > section, footer.closing { height: auto !important; min-height: 0 !important; }
+  main > section > .wrap, footer.closing > .wrap { height: auto !important; min-height: 0 !important; }
+  main > section.g2 > .wrap, footer.closing > .wrap { grid-template-rows: auto auto !important; }
+  main > section > .wrap > *, footer.closing > .wrap > * { flex: none !important; min-height: 0; }
+  .closing__cta { flex: none; }
+  /* giant word in its own band, clear space above and below, never over the links */
+  .close__word { display: block; margin-top: clamp(40px, 5vw, 64px); padding: 0;
+                 font-size: clamp(56px, 12vw, 190px); line-height: .95; overflow: visible; }
+  footer.closing > .wrap { row-gap: clamp(40px, 5vw, 64px); }
+  /* inter-section padding: two neighbours must not sum to a void */
+  main > section.section, footer.closing { padding-block: clamp(40px, 5vw, 56px); }
+  main > section.hero { padding-bottom: 64px; }
+  #editor { padding-bottom: 72px; }
+  #core, #faq { padding-bottom: clamp(40px, 5vw, 56px); }
+  @media (max-width: 639px) { .close__word { font-size: clamp(40px, 13vw, 64px) !important; } }
 </style>
 </head>
 <body>
